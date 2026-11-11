@@ -745,7 +745,7 @@
         <div class="tut-init-card">
             <div class="tut-init-title">SYSTEM INIT TACTICAL PROTOCOL</div>
             <div class="tut-init-sub">
-                Welcome Commander. NEXUS-V contains 32+ cybernetic commands, real-time corporate skimming ledgers, short-selling stock exchanges, quantum sub-bass sound synthesis, and an official Cyberware Shop.
+                Welcome Commander. NEXUS-V contains 42+ cybernetic commands, real-time corporate skimming ledgers, short-selling stock exchanges, quantum sub-bass sound synthesis, and an official Cyberware Shop.
                 <br><br>
                 Would you like to initiate the guided interactive walk-through?
                 <br><br>
@@ -896,7 +896,7 @@
                 <span style="font-size: 0.7rem; color: var(--neon-green);">SECURE TUNNEL ONLINE</span>
             </div>
             <div id="terminal-output">NEXUS-V Quantum Core initialized. 
-Type 'help' to review all 32+ framework commands (including 12 new high-action commands).
+Type 'help' to review all 42+ framework commands (including 22 high-action & newly integrated commands).
 ----------------------------------------------------------------------------------
 </div>
             <div class="terminal-input-line">
@@ -1430,7 +1430,7 @@ Type 'help' to review all 32+ framework commands (including 12 new high-action c
             switch(cmd) {
                 case 'help':
                     playCommandSound(false);
-                    appendTerminal(`NEXUS-V 32+ COMMAND SUITE:
+                    appendTerminal(`NEXUS-V 42+ COMMAND SUITE:
   [Core Ops]
   1. scan [ip]        2. connect [ip]    3. exploit [mod]   4. exfil
   5. wipe             6. ddos [ip]       7. spoof [ip]      8. rootfs
@@ -1438,21 +1438,22 @@ Type 'help' to review all 32+ framework commands (including 12 new high-action c
   13. scrape          14. cryptomine     15. icebreak       16. sniff
   17. proxy [node]    18. sysmon         19. market         20. nodes
   
-  [12 Brand-New Action Commands]
-  21. zeroday [ip]    - Zero-day exploit, instant ICE bypass & market crash
-  22. satlink         - Orbital satellite uplink for clean bonus credits
-  23. deeptrace       - Deep structural analysis of corporate defense grids
-  24. singularity     - 3x Mining overclock for high-yield cryptocurrency
-  25. quantumjam      - Jam target security feeds & boost R&B harmonics
-  26. rootkit [ip]    - Install stealth kernel rootkit for passive income
-  27. syphon [ip]     - Drain corporate treasury directly into your wallet
-  28. ghostmode       - Engage optical stealth, freezing trace accumulation
-  29. neuralhack [ip] - Extract executive neural memories & stock data
-  30. blackout [ip]   - Regional power grid collapse & stock panic
-  31. cloneserver     - Deploy darknet server decoy to absorb traces
-  32. overdrive       - Double terminal output & profit multipliers
-  33. shop            - Open official Cyberware Blackmarket Shop
-  34. clear           - Clear terminal viewport`, 'log-info');
+  [12 Action Commands]
+  21. zeroday [ip]    22. satlink        23. deeptrace      24. singularity
+  25. quantumjam      26. rootkit [ip]   27. syphon [ip]    28. ghostmode
+  29. neuralhack [ip] 30. blackout [ip]  31. cloneserver    32. overdrive
+
+  [10 Brand-New Integrated Commands]
+  33. overclock       - Boost CPU processing for rapid credit generation
+  34. fwbypass [ip]   - Heuristics firewall slicing & target vulnerability
+  35. skimmer         - Harvest active corporate ledger skimming accounts
+  36. satjam          - Jam orbital satellites to reduce traces by 20%
+  37. cryptomine      - Decentralized network cryptomining block solution
+  38. botnetflood [ip]- Synchronized botnet DDoS flood on target grid
+  39. proxychain      - Rotate global Tor/I2P proxy chain nodes
+  40. deepscan        - Deep heuristic sweep across all compromised subnets
+  41. quantumlock     - Stabilize quantum locks and drop system temperature
+  42. stealthpatch    - Kernel-level stealth patch wiping trace footprint`, 'log-info');
                     break;
 
                 case 'shop':
@@ -1491,7 +1492,127 @@ Type 'help' to review all 32+ framework commands (including 12 new high-action c
  - BMARK: $${gameState.stocks['BMARK'].price} (${gameState.stocks['BMARK'].change}%)`, 'log-purple');
                     break;
 
-                // --- 12 BRAND-NEW COMMANDS ---
+                // --- 10 NEW INTEGRATED COMMANDS ---
+                case 'overclock':
+                    playCommandSound(false);
+                    appendTerminal('[~] Overclocking CPU processing cores...', 'log-info');
+                    gameState.heat += 10;
+                    setTimeout(() => {
+                        gameState.credits += 2500;
+                        appendTerminal('[+] Overclock successful! +₿2,500 credits generated.', 'log-success');
+                        renderNodes();
+                    }, 800);
+                    break;
+
+                case 'fwbypass':
+                    if (!gameState.currentTarget) { playCommandSound(true); appendTerminal('[-] ERROR: No target selected.', 'log-danger'); return; }
+                    playCommandSound(false);
+                    appendTerminal(`[~] Executing heuristics firewall bypass on ${gameState.currentTarget}...`, 'log-warning');
+                    addTrace(5);
+                    setTimeout(() => {
+                        const target = gameState.nodes.find(n => n.ip === gameState.currentTarget);
+                        target.firewall = 'Sliced & Bypassed';
+                        target.status = 'Vulnerable (Sliced)';
+                        appendTerminal(`[+] Firewall successfully bypassed on ${target.name}!`, 'log-success');
+                        renderNodes();
+                    }, 900);
+                    break;
+
+                case 'skimmer':
+                    playCommandSound(false);
+                    appendTerminal('[~] Harvesting active ledger skimming accounts...', 'log-info');
+                    setTimeout(() => {
+                        let totalSkim = 0;
+                        gameState.nodes.forEach(n => {
+                            if (n.hacked) totalSkim += 1200;
+                        });
+                        totalSkim = Math.max(3500, totalSkim);
+                        gameState.credits += totalSkim;
+                        appendTerminal(`[+] Skimmer yield collected: ₿${totalSkim.toLocaleString()} transferred.`, 'log-success');
+                        renderNodes();
+                    }, 1000);
+                    break;
+
+                case 'satjam':
+                    playCommandSound(false);
+                    appendTerminal('[~] Jamming orbital reconnaissance satellites...', 'log-info');
+                    setTimeout(() => {
+                        gameState.traces = Math.max(0, gameState.traces - 20);
+                        appendTerminal('[+] Satellite uplink jammed! Traces reduced by 20%.', 'log-success');
+                        renderNodes();
+                    }, 800);
+                    break;
+
+                case 'cryptomine':
+                    playCommandSound(false);
+                    appendTerminal('[~] Launching decentralized network cryptomining sweep...', 'log-purple');
+                    gameState.cpu = Math.min(99, gameState.cpu + 15);
+                    setTimeout(() => {
+                        gameState.credits += 4000;
+                        appendTerminal('[+] Cryptomining block solved! +₿4,000 added to wallet.', 'log-success');
+                        renderNodes();
+                    }, 1100);
+                    break;
+
+                case 'botnetflood':
+                    if (!gameState.currentTarget) { playCommandSound(true); appendTerminal('[-] ERROR: No target selected.', 'log-danger'); return; }
+                    playCommandSound(false);
+                    appendTerminal(`[~] Initiating synchronized botnet DDoS flood on ${gameState.currentTarget}...`, 'log-danger');
+                    addTrace(18);
+                    setTimeout(() => {
+                        appendTerminal('[+] Botnet flood successful! Target infrastructure crippled.', 'log-success');
+                        impactTargetStock(gameState.currentTarget, -25);
+                        renderNodes();
+                    }, 1200);
+                    break;
+
+                case 'proxychain':
+                    playCommandSound(false);
+                    appendTerminal('[~] Rotating global Tor & I2P proxy chain nodes...', 'log-info');
+                    setTimeout(() => {
+                        gameState.traces = Math.max(0, gameState.traces - 30);
+                        appendTerminal('[+] Proxy chain rotated. Trace footprint reduced by 30%.', 'log-success');
+                        renderNodes();
+                    }, 700);
+                    break;
+
+                case 'deepscan':
+                    playCommandSound(false);
+                    appendTerminal('[~] Executing deep heuristic scan across all subnetworks...', 'log-info');
+                    setTimeout(() => {
+                        let bonus = 0;
+                        gameState.nodes.forEach(n => {
+                            if (n.hacked) bonus += 1500;
+                        });
+                        bonus = Math.max(1500, bonus);
+                        gameState.credits += bonus;
+                        appendTerminal(`[+] Deep scan complete! Hidden intelligence payloads sold for ₿${bonus.toLocaleString()}.`, 'log-success');
+                        renderNodes();
+                    }, 900);
+                    break;
+
+                case 'quantumlock':
+                    playCommandSound(false);
+                    appendTerminal('[~] Engaging quantum sub-network thermal locks...', 'log-purple');
+                    setTimeout(() => {
+                        gameState.heat = Math.max(35, gameState.heat - 15);
+                        appendTerminal('[+] Quantum locks engaged! System thermal temperature dropped by 15°C.', 'log-success');
+                        renderNodes();
+                    }, 800);
+                    break;
+
+                case 'stealthpatch':
+                    playCommandSound(false);
+                    appendTerminal('[~] Deploying kernel-level stealth security patch...', 'log-gold');
+                    setTimeout(() => {
+                        gameState.traces = 0;
+                        gameState.stealthActive = true;
+                        appendTerminal('[+] Stealth patch applied! Traces wiped to 0% and stealth mode active.', 'log-success');
+                        renderNodes();
+                    }, 1000);
+                    break;
+
+                // --- 12 ACTION COMMANDS ---
                 case 'zeroday':
                     if (!gameState.currentTarget) { playCommandSound(true); appendTerminal('[-] ERROR: No target selected.', 'log-danger'); return; }
                     playCommandSound(false);
